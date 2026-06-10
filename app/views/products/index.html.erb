@@ -3,6 +3,6 @@
 
 <ol>
   <% @products.each do |product| %>
-    <li><%= product.title %></li>
+    <li><a href="http://localhost:3000/products/<%= product.id %>" ><%= product.title %></a></li>
   <% end %>
 </ol>
