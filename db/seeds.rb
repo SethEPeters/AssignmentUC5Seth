@@ -8,9 +8,32 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
-Product.destroy_all
+require "csv"
 
-for i in 1..676 do
-  new_product_title = "#{Faker::Emotion.noun} #{Faker::Commerce.product_name}"
-  Product.find_or_create_by!(title: new_product_title, price: Faker::Commerce.price , stock_quantity: Faker::Number.number(digits: 2))
+Product.destroy_all
+Category.destroy_all
+
+csv_file = Rails.root.join('db/products.csv')
+csv_data = File.read(csv_file)
+
+products = CSV.parse(csv_data, headers: true)
+
+# If CSV was created by Excel in Windows you may also need to set an encoding type:
+# products = CSV.parse(csv_data, headers: true, encoding: 'iso-8859-1')
+
+products.each do |product|
+
+  # Create categories and products here.
+
+  category = Category.find_or_create_by(name: product['category'])
+
+
+  product = Product.find_or_create_by!(title: product['name'], description: product['description'], price: product['price'] , stock_quantity: product['stock quantity'], category: category)
+
+  # Where "category_name" is the category name as a string. You will need to get this from the data returned from the csv library.
 end
+
+# for i in 1..676 do
+#   new_product_title = "#{Faker::Emotion.noun} #{Faker::Commerce.product_name}"
+#   Product.find_or_create_by!(title: new_product_title, price: Faker::Commerce.price , stock_quantity: Faker::Number.number(digits: 2))
+# end
